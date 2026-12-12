@@ -1,3 +1,4 @@
+from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -6,6 +7,21 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
+
+
+class Source(BaseModel):
+    """Schema for a source used by an agent"""
+
+    url: str = Field(description="The URL of the source")
+
+
+class AgentResponse(BaseModel):
+    """Schema for an agent response"""
+
+    answer: str = Field(description="The agent's answer to the query")
+    sources: list[Source] = Field(
+        default_factory=list, description="List of sources, used to generate the answer"
+    )
 
 
 llm = ChatOpenAI(model="gpt-6-luna")
@@ -19,5 +35,5 @@ def main():
     print(result)
 
 
-if __name__ == "__main__": 
+if __name__ == "__main__":
     main()

@@ -11,5 +11,6 @@ dependencies = [
     "langchain-ollama>=1.2.0",
     "langchain-openai>=1.8.8",
     "langchain-tavily>=0.2.18",
+    "pydantic>=2.14.4",
     "tavily>=1.1.0",
 ]
